@@ -16,9 +16,9 @@
     "build": "rolldown src/bin.ts -mo dist/bin.js -p node && publint"
   },
   "devDependencies": {
-    "@clack/prompts": "^1.7.0",
-    "publint": "^0.3.23",
-    "rolldown": "^1.2.4",
-    "yaml": "^2.9.0"
+    "@clack/prompts": "^1.9.0",
+    "publint": "^0.3.25",
+    "rolldown": "^1.5.1",
+    "yaml": "^2.9.1"
   }
 }

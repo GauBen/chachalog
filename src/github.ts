@@ -4,8 +4,10 @@ import * as core from "@actions/core";
 import { context, getOctokit } from "@actions/github";
 import type { RestEndpointMethodTypes } from "@octokit/plugin-rest-endpoint-methods";
 import { RequestError } from "@octokit/request-error";
-import type { PullRequestEvent } from "@octokit/webhooks-types";
+import type { components } from "@octokit/openapi-webhooks-types";
 import type { Platform, Releases } from "./index.ts";
+
+type PullRequestEvent = { pull_request: components["schemas"]["pull-request"] };
 
 const git = (...args: string[]) =>
   execFileSync("git", args, { stdio: ["ignore", "pipe", "inherit"], encoding: "utf-8" });
