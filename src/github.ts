@@ -302,6 +302,7 @@ export default async function github({
         await octokit.rest.repos.createRelease({
           ...context.repo,
           tag_name: tag,
+          target_commitish: context.sha,
           name: title,
           body,
         });
