@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import pkg from "chachalog/package.json" with { type: "json" };
 import { Command, Option, UsageError } from "clipanion";
-import { isGreater } from "verkit";
+import { isGreaterThan } from "verkit";
 import { type Package, ReleaseTypes, type UserConfig } from "./index.ts";
 
 /** Transforms a raw config into a usable one. */
@@ -115,7 +115,9 @@ const latestVersion = fetch("https://registry.npmjs.org/chachalog/latest", {
     if (!response.ok) throw new Error("Network response was not ok");
     return response.json();
   })
-  .then((data: { version: string }) => (isGreater(data.version, pkg.version) ? data.version : null))
+  .then((data: { version: string }) =>
+    isGreaterThan(data.version, pkg.version) ? data.version : null,
+  )
   .catch(() => null);
 
 /** Finds a config file in `dir`, returns its absolute path or throws. */
