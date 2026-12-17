@@ -1,5 +1,9 @@
 # chachalog Changelog
 
+## 0.5.8
+
+* Properly tag the release to the right branch. (#79)
+
 ## 0.5.7
 
 * Default `releaseBranch` to `release-<branch>` instead of `release/<branch>` for non-main branches, as the latter cannot be pushed while a `release` branch exists.
